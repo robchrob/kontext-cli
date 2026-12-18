@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Fixed
+- **Tree display outside Git repositories**: Use `git -C` for ignored-file
+  lookup instead of the `tree-git-ignore` helper, which assumes the current
+  directory is inside the target repository.
+
 ## [0.3.4]
 ### Added
 - **`ktx init` subcommand**: Auto-generates `.ktxrc` by analyzing project

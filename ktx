@@ -230,8 +230,6 @@ _measure_and_emit() { local file=$1 base=${1##*/} sz wd est ext toks
 run_tree() { local dir=$1 type=$2 excl ign="" gi gp; local -a opts=(-a \
   --noreport --prune)
   ! $RAW_MODE && printf '### Directory Tree\n'
-  if command -v tree-git-ignore >/dev/null 2>&1; then
-    tree-git-ignore -a --noreport --prune "$dir" || true; printf '\n'; return; fi
   command -v tree >/dev/null 2>&1 || { printf '(Warning: "tree" not found)\n\n'
     return; }
   excl=$(_get_exclude_dirs "$type"); ign=${excl// /|}
@@ -668,5 +666,4 @@ main() { [[ ${1:-} == "init" ]] && { shift; _cmd_init "${1:-.}"; return; }
   else run_find "$dir" "$type" >> "$tmp"; fi
   _output_result "$tmp" "type: $type" "$no_clip"; }
 main "$@"
-
 
